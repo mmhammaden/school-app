@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}إضافة طالب{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>➕ إضافة طالب جديد</h1>
+        <p><a href="{% url 'admin_dashboard' %}">← العودة</a></p>
+    </div>
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+    <div class="form-container">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>الاسم الكامل:</label>
+                <input type="text" name="full_name" required placeholder="أدخل الاسم الكامل">
+            </div>
+            <div class="form-group">
+                <label>الصف:</label>
+                <select name="school_class" required>
+                    <option value="">اختر الصف</option>
+                    {% for cls in classes %}
+                        <option value="{{ cls.class_name }}">{{ cls.class_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>رقم الريم (اختياري):</label>
+                <input type="text" name="rim_number" placeholder="رقم الريم">
+            </div>
+            <button type="submit" class="btn">➕ إضافة الطالب</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

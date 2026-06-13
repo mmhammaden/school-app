@@ -1,0 +1,1035 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.8;
+    color: #000;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.menu-item {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px);
+}
+
+.menu-item h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.menu-item p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.footer {
+    text-align: center;
+    color: white;
+    margin-top: 40px;
+    opacity: 0.8;
+}
+
+/* Senior-Friendly Mobile Design */
+@media (max-width: 768px) {
+    body {
+        font-size: 18px;
+        line-height: 1.9;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .header {
+        padding: 25px 20px;
+        margin-bottom: 30px;
+    }
+
+    .header h1 {
+        font-size: 2.2rem;
+        margin-bottom: 15px;
+    }
+
+    .menu {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-bottom: 30px;
+    }
+
+    .menu-item {
+        padding: 35px 25px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .menu-item h3 {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .menu-item p {
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+        line-height: 1.7;
+    }
+
+    /* Larger touch targets for buttons */
+    .btn {
+        padding: 18px 30px;
+        font-size: 18px;
+        font-weight: 700;
+        border-radius: 30px;
+        min-height: 60px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    }
+
+    .btn:active {
+        transform: translateY(1px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Form elements for mobile */
+    .form-container {
+        padding: 25px 20px;
+        margin: 25px 0;
+        border-radius: 20px;
+    }
+
+    .form-container h2,
+    .form-container h3 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+        font-weight: 700;
+    }
+
+    /* Larger form inputs */
+    input[type="text"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="email"],
+    select,
+    textarea {
+        font-size: 18px;
+        padding: 15px 20px;
+        border: 3px solid #ddd;
+        border-radius: 12px;
+        width: 100%;
+        margin-bottom: 15px;
+        transition: border-color 0.3s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Admin dashboard improvements */
+    .admin-header {
+        padding: 30px 20px;
+        margin-bottom: 25px;
+        border-radius: 20px;
+    }
+
+    .admin-header h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .admin-header p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+
+    .admin-actions {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 25px 0;
+    }
+
+    .action-card {
+        padding: 30px 25px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .action-card h4 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .action-card p {
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        line-height: 1.7;
+    }
+
+    .action-card .btn {
+        font-size: 16px;
+        padding: 15px 25px;
+        min-height: 55px;
+    }
+
+    /* Table improvements for mobile */
+    .grade-table {
+        font-size: 16px;
+    }
+
+    .grade-table th,
+    .grade-table td {
+        padding: 15px 8px;
+        border: 2px solid #ddd;
+    }
+
+    .grade-table input {
+        width: 100%;
+        padding: 12px 8px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+
+    /* Modal improvements */
+    .modal-content {
+        margin: 10px;
+        border-radius: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-header {
+        padding: 25px 20px;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .modal-header h3 {
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+
+    .modal-body {
+        padding: 25px 20px;
+    }
+
+    /* Better contrast and readability */
+    .form-group label {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #000;
+    }
+
+    /* Success/Error messages */
+    .alert {
+        padding: 20px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+    /* Loading states */
+    .loading {
+        width: 30px;
+        height: 30px;
+        border-width: 4px;
+    }
+
+    /* Install button */
+    .install-btn {
+        padding: 20px 25px;
+        font-size: 16px;
+        font-weight: 700;
+        min-height: 60px;
+        bottom: 25px;
+        right: 15px;
+        border-radius: 60px;
+    }
+}
+
+/* Extra large screens - maintain readability */
+@media (min-width: 1200px) {
+    body {
+        font-size: 17px;
+    }
+
+    .btn {
+        padding: 14px 28px;
+        font-size: 17px;
+        min-height: 50px;
+    }
+
+    input, select, textarea {
+        font-size: 17px;
+        padding: 12px 18px;
+    }
+}
+
+/* Accessibility and Senior-Friendly Features */
+/* Focus styles for keyboard navigation */
+.btn:focus,
+input:focus,
+select:focus,
+textarea:focus,
+a:focus {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.5);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    body {
+        background: #000;
+        color: #fff;
+    }
+
+    .form-container,
+    .action-card,
+    .menu-item {
+        background: #000;
+        color: #fff;
+        border: 2px solid #fff;
+    }
+
+    .btn {
+        background: #fff;
+        color: #000;
+        border: 2px solid #fff;
+    }
+
+    input, select, textarea {
+        background: #000;
+        color: #fff;
+        border: 2px solid #fff;
+    }
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .btn:hover {
+        transform: none;
+    }
+
+    .menu-item:hover {
+        transform: none;
+    }
+}
+
+/* Better tap targets for touch devices */
+@media (hover: none) and (pointer: coarse) {
+    .btn {
+        min-height: 64px;
+        padding: 20px 32px;
+        font-size: 20px;
+    }
+
+    .menu-item {
+        padding: 40px 30px;
+    }
+
+    .action-card {
+        padding: 35px 30px;
+    }
+
+    .action-card .btn {
+        min-height: 60px;
+        padding: 18px 28px;
+    }
+
+    /* Larger table cells for touch */
+    .grade-table th,
+    .grade-table td {
+        padding: 18px 12px;
+        min-height: 60px;
+    }
+
+    .grade-table input {
+        min-height: 50px;
+        font-size: 18px;
+    }
+}
+
+/* Print styles for better document printing */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt;
+    }
+
+    .btn,
+    .install-btn,
+    .modal,
+    .admin-header {
+        display: none !important;
+    }
+
+    .form-container {
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+        page-break-inside: avoid;
+    }
+
+    .grade-table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    .grade-table th,
+    .grade-table td {
+        border: 1px solid #000;
+        padding: 8px;
+    }
+}
+
+/* Admin Grade Edit Styling */
+.admin-grade-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.admin-modified-badge {
+    cursor: help;
+    font-size: 1.1em;
+    filter: drop-shadow(0 0 2px rgba(102, 126, 234, 0.4));
+}
+
+.edit-grade-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+    padding: 2px;
+    transition: transform 0.2s ease;
+}
+
+.edit-grade-btn:hover {
+    transform: scale(1.2);
+}
+
+/* Admin header */
+.admin-header {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.admin-header a {
+    color: white;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.admin-header a:hover,
+.admin-header a:focus {
+    color: #e9ecef;
+}
+
+/* Error and success message improvements */
+.alert {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    border: 2px solid;
+}
+
+.alert.success {
+    background: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+.alert.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-color: #f5c6cb;
+}
+
+/* Better form spacing */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #000;
+    font-size: 1rem;
+}
+
+/* Improved modal accessibility */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Skip link for screen readers */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* Voice over support */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* RTL Support for Arabic */
+.arabic-text {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Comprehensive RTL Styles */
+[dir="rtl"] body,
+html[lang="ar"] {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="rtl"] .container,
+html[lang="ar"] .container {
+    text-align: right;
+}
+
+[dir="rtl"] .admin-header,
+html[lang="ar"] .admin-header {
+    text-align: right;
+}
+
+[dir="rtl"] .action-card,
+html[lang="ar"] .action-card {
+    text-align: right;
+}
+
+[dir="rtl"] .form-container,
+html[lang="ar"] .form-container {
+    text-align: right;
+}
+
+[dir="rtl"] .grade-table,
+html[lang="ar"] .grade-table {
+    text-align: right;
+}
+
+[dir="rtl"] .bulletin-table,
+html[lang="ar"] .bulletin-table {
+    text-align: right;
+}
+
+/* RTL Form Elements */
+[dir="rtl"] input,
+[dir="rtl"] select,
+[dir="rtl"] textarea,
+html[lang="ar"] input,
+html[lang="ar"] select,
+html[lang="ar"] textarea {
+    direction: rtl;
+    text-align: right;
+}
+
+/* RTL Grid Layout Adjustments */
+[dir="rtl"] .admin-actions,
+html[lang="ar"] .admin-actions {
+    direction: rtl;
+}
+
+/* RTL Button Alignment */
+[dir="rtl"] .btn,
+html[lang="ar"] .btn {
+    margin-left: 0;
+    margin-right: 5px;
+}
+
+/* RTL Table Alignment */
+[dir="rtl"] table,
+html[lang="ar"] table {
+    direction: rtl;
+}
+
+[dir="rtl"] th,
+[dir="rtl"] td,
+html[lang="ar"] th,
+html[lang="ar"] td {
+    text-align: right;
+}
+
+/* RTL font applied via Google Fonts <link> in base.html */
+[dir="rtl"] body,
+html[lang="ar"] body {
+    font-family: 'Amiri', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Grade Input Form Styles */
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+}
+
+.form-container h2 {
+    color: #667eea;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.grade-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.grade-table th,
+.grade-table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.grade-table th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-weight: 600;
+}
+
+.grade-table input {
+    width: 80px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.grade-table input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+/* Admin Dashboard Styles */
+.admin-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.action-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.action-card h4 {
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.action-card .btn {
+    width: 100%;
+    margin: 5px 0;
+}
+
+/* Bulletin Preview Styles */
+.bulletin-preview {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+}
+
+.bulletin-header {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #667eea;
+    padding-bottom: 20px;
+}
+
+.student-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.info-group {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.info-group label {
+    font-weight: bold;
+    color: #667eea;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.bulletin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 0.9rem;
+}
+
+.bulletin-table th,
+.bulletin-table td {
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+.bulletin-table th {
+    background: #f8f9fa;
+    font-weight: 600;
+}
+
+/* PWA Install Button */
+.install-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+    z-index: 1000;
+    display: none;
+}
+
+.install-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Login Page Styles - Mobile First */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-header h1 {
+    color: #667eea;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.login-header p {
+    color: #666;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.login-form {
+    width: 100%;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: white;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-1px);
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    margin-top: 10px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4);
+}
+
+.login-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Loading spinner for login button */
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+}
+
+/* RTL Support for Login */
+[dir="rtl"] .login-card,
+html[lang="ar"] .login-card {
+    direction: rtl;
+    text-align: right;
+}
+
+[dir="rtl"] .form-group input,
+html[lang="ar"] .form-group input {
+    text-align: right;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 480px) {
+    .login-card {
+        padding: 30px 20px;
+        margin: 20px;
+        border-radius: 16px;
+    }
+
+    .login-header h1 {
+        font-size: 2rem;
+    }
+
+    .form-group input {
+        padding: 18px 20px;
+        font-size: 16px; /* Prevent zoom on iOS */
+    }
+
+    .login-btn {
+        padding: 20px;
+        font-size: 16px;
+        min-height: 64px;
+    }
+
+    .form-group label {
+        font-size: 1.2rem;
+    }
+}
+
+/* Focus accessibility */
+.login-form input:focus,
+.login-btn:focus {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+}

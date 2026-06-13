@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}تسجيل الدخول{% endblock %}
+{% block content %}
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-header">
+            <h1>📚 نظام نتائج الامتحانات</h1>
+            <p>ثانوية لبيرد - تسجيل الدخول</p>
+        </div>
+
+        {% for message in messages %}
+            <div class="alert error">{{ message }}</div>
+        {% endfor %}
+
+        <form method="POST" class="login-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">اسم المستخدم:</label>
+                <input type="text" id="username" name="username" required placeholder="أدخل اسم المستخدم" autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">كلمة المرور:</label>
+                <input type="password" id="password" name="password" required placeholder="أدخل كلمة المرور">
+            </div>
+            <button type="submit" class="login-btn">🔑 تسجيل الدخول</button>
+        </form>
+
+        <div class="login-footer">
+            <p>🔒 الدخول آمن - مخصص للموظفين المصرح لهم فقط</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

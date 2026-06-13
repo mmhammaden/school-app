@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}الفصل الدراسي {{ trimestre }}{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header" style="background:linear-gradient(135deg,{% if trimestre == 1 %}#28a745,#20c997{% elif trimestre == 2 %}#17a2b8,#138496{% else %}#6f42c1,#5a32a3{% endif %})">
+        <h1>📅 الفصل الدراسي {{ trimestre }}</h1>
+        <p><a href="{% url 'admin_dashboard' %}">← العودة</a></p>
+    </div>
+
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+
+    {% for stat in class_stats %}
+    <div style="background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.08); margin-bottom:30px; overflow:hidden;">
+
+        <!-- Class header -->
+        <div style="background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3 style="margin:0;">{{ stat.class.class_name }}</h3>
+            <div style="display:flex; gap:20px; flex-wrap:wrap;">
+                <span>👥 {{ stat.student_count }} طالب</span>
+                <span>📊 مقيّم: {{ stat.graded_count }}</span>
+                {% if stat.class_avg is not None %}
+                <span>📈 معدل الصف: <strong>{{ stat.class_avg }}/20</strong></span>
+                <span>✅ {{ stat.passed }} ناجح</span>
+                <span>❌ {{ stat.failed }} راسب</span>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if stat.ranked_students %}
+        <!-- Ranking table -->
+        <div style="padding:15px 20px;">
+            <table style="width:100%; border-collapse:collapse; text-align:right;">
+                <thead>
+                    <tr style="background:#f8f9fa; font-size:0.85rem; color:#6c757d;">
+                        <th style="padding:8px 12px;">الترتيب</th>
+                        <th style="padding:8px 12px;">الاسم</th>
+                        <th style="padding:8px 12px; text-align:center;">المعدل</th>
+                        <th style="padding:8px 12px; text-align:center;">النتيجة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for entry in stat.ranked_students %}
+                    <tr style="border-bottom:1px solid #f0f0f0; {% if entry.rank == 1 %}background:#fffde7;{% endif %}">
+                        <td style="padding:8px 12px; font-weight:bold; color:{% if entry.rank == 1 %}#f59e0b{% elif entry.rank == 2 %}#9ca3af{% elif entry.rank == 3 %}#b45309{% else %}#667eea{% endif %};">
+                            {% if entry.rank == 1 %}🥇{% elif entry.rank == 2 %}🥈{% elif entry.rank == 3 %}🥉{% else %}{{ entry.rank }}{% endif %}
+                        </td>
+                        <td style="padding:8px 12px;">{{ entry.student.full_name }}</td>
+                        <td style="padding:8px 12px; text-align:center; font-weight:bold;">{{ entry.moy }}/20</td>
+                        <td style="padding:8px 12px; text-align:center;">
+                            {% if entry.moy >= 10 %}
+                                <span style="background:#d4edda; color:#155724; padding:2px 10px; border-radius:20px; font-size:0.85rem;">ناجح</span>
+                            {% else %}
+                                <span style="background:#f8d7da; color:#721c24; padding:2px 10px; border-radius:20px; font-size:0.85rem;">راسب</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div style="padding:20px; color:#999; text-align:center;">لا توجد درجات بعد لهذا الصف</div>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <div style="text-align:center; margin-top:10px; margin-bottom:30px;">
+        <a href="{% url 'export_excel' trimestre %}" class="btn" onclick="this.innerHTML='⏳ جاري التصدير...'; this.style.pointerEvents='none'; this.style.opacity='0.7';">📥 تصدير Excel للفصل {{ trimestre }}</a>
+        <a href="{% url 'generate_reports' %}" class="btn" style="background:linear-gradient(135deg,#007bff,#0056b3); margin-right:10px;" onclick="this.innerHTML='⏳ جاري التحميل...'; this.style.pointerEvents='none'; this.style.opacity='0.7';">📄 إنشاء كشوف Word</a>
+    </div>
+</div>
+{% endblock %}

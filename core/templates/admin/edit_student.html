@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}تعديل الطالب{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header" style="background:linear-gradient(135deg,#007bff,#0056b3)">
+        <h1>✏️ تعديل الطالب</h1>
+        <p><a href="{% url 'view_students' %}">← العودة إلى قائمة الطلاب</a></p>
+    </div>
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message or 'نجاح' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+    <div class="form-container">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="full_name">الاسم الكامل:</label>
+                <input type="text" name="full_name" id="full_name" value="{{ student.full_name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="school_class">الصف:</label>
+                <select name="school_class" id="school_class" required>
+                    {% for cls in classes %}
+                        <option value="{{ cls.class_name }}" {% if cls.class_name == student.school_class %}selected{% endif %}>{{ cls.class_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="student_number">الرقم التسلسلي:</label>
+                <input type="number" name="student_number" id="student_number" value="{{ student.student_number }}">
+            </div>
+            <div class="form-group">
+                <label for="rim_number">رقم الريم:</label>
+                <input type="text" name="rim_number" id="rim_number" value="{{ student.rim_number|default:'' }}">
+            </div>
+            <button type="submit" class="btn" style="background:linear-gradient(135deg,#007bff,#0056b3)">💾 حفظ التعديلات</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

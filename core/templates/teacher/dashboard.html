@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+{% block title %}لوحة تحكم المدرس{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>👨🏫 لوحة تحكم المدرس - {{ teacher.name }}</h1>
+        <p><a href="{% url 'logout' %}">🚪 تسجيل الخروج</a></p>
+    </div>
+
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+
+    <div class="form-container">
+        <h3>🔑 تغيير كلمة المرور</h3>
+        <button onclick="document.getElementById('pwForm').style.display = document.getElementById('pwForm').style.display === 'none' ? 'block' : 'none'" class="btn" style="background:linear-gradient(135deg,#ffc107,#e0a800); margin-bottom:15px;">تغيير كلمة المرور</button>
+        <div id="pwForm" style="display:none; background:#f8f9fa; padding:20px; border-radius:8px;">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="change_password">
+                <div class="form-group"><label>كلمة المرور الحالية:</label><input type="password" name="current_password" required></div>
+                <div class="form-group"><label>كلمة المرور الجديدة:</label><input type="password" name="new_password" required minlength="6"></div>
+                <div class="form-group"><label>تأكيد كلمة المرور:</label><input type="password" name="confirm_password" required minlength="6"></div>
+                <button type="submit" class="btn" style="background:linear-gradient(135deg,#28a745,#20c997)">تغيير</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <h3>📝 إدخال الدرجات</h3>
+        <div style="text-align:center; padding:30px;">
+            <a href="{% url 'grade_entry' %}" class="btn" style="font-size:18px; padding:20px 40px;">📝 الوصول إلى إدخال الدرجات</a>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <h3>🕐 الدرجات المدخلة مؤخراً</h3>
+        <table class="grade-table">
+            <thead>
+                <tr><th>التاريخ</th><th>الطالب</th><th>الصف</th><th>المادة</th><th>الدرجة</th><th>التقييم</th></tr>
+            </thead>
+            <tbody>
+                {% for grade in recent_grades %}
+                <tr>
+                    <td>{{ grade.date_created|date:"d/m/Y H:i" }}</td>
+                    <td>{{ grade.student.full_name }}</td>
+                    <td>{{ grade.student.school_class }}</td>
+                    <td>{{ all_subjects|dict_get:grade.subject|dict_get:"fr"|default:grade.subject }}</td>
+                    <td><strong>{{ grade.note }}/20</strong>{% if grade.modified_by_admin %}<br><small style="color:#dc3545">(تعديل مدير)</small>{% endif %}</td>
+                    <td>{{ assessment_labels|dict_get:grade.assessment_type|default:grade.assessment_type }}</td>
+                </tr>
+                {% empty %}
+                    <tr><td colspan="6" style="text-align:center; color:#666">لم يتم إدخال أي درجات مؤخراً</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}استيراد الطلاب{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>📥 استيراد الطلاب من ملف Excel</h1>
+        <p><a href="{% url 'admin_dashboard' %}">← العودة</a></p>
+    </div>
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+    <div class="form-container">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>الصف:</label>
+                <select name="school_class" required>
+                    <option value="">اختر الصف</option>
+                    {% for cls in classes %}
+                        <option value="{{ cls.class_name }}">{{ cls.class_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>ملف Excel (.xlsx):</label>
+                <input type="file" name="excel_file" accept=".xlsx" required>
+            </div>
+            <p style="color:#666; font-size:14px;">العمود الأول: الاسم الكامل | العمود الثاني: رقم الريم (اختياري)</p>
+            <button type="submit" class="btn">📥 استيراد</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

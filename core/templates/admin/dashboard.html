@@ -1,0 +1,73 @@
+?{% extends "base.html" %}
+{% block title %}لوحة تحكم المدير{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>👨‍💼 لوحة تحكم المدير</h1>
+        <p>
+            <a href="{% url 'login' %}">🏠 الصفحة الرئيسية</a> |
+            <a href="{% url 'logout' %}">🚪 تسجيل الخروج</a>
+        </p>
+    </div>
+
+    <div class="admin-actions">
+        <div class="action-card">
+            <h4>👥 إدارة الطلاب</h4>
+            <a href="{% url 'add_student' %}" class="btn">إضافة طالب</a>
+            <a href="{% url 'view_students' %}" class="btn">عرض الطلاب</a>
+            <a href="{% url 'import_students' %}" class="btn">استيراد من ملف</a>
+        </div>
+
+        <div class="action-card">
+            <h4>📅 اختيار الفصل الدراسي</h4>
+            <a href="{% url 'trimestre_dashboard' 1 %}" class="btn" style="background: linear-gradient(135deg,#28a745,#20c997)">الفصل الأول</a>
+            <a href="{% url 'trimestre_dashboard' 2 %}" class="btn" style="background: linear-gradient(135deg,#17a2b8,#138496)">الفصل الثاني</a>
+            <a href="{% url 'trimestre_dashboard' 3 %}" class="btn" style="background: linear-gradient(135deg,#6f42c1,#5a32a3)">الفصل الثالث</a>
+        </div>
+
+        <div class="action-card">
+            <h4>📊 تصدير إلى إكسل</h4>
+            <a href="{% url 'export_excel' 1 %}" class="btn" style="background:#28a745" onclick="this.innerHTML='⏳...'; this.style.pointerEvents='none'">📥 إكسل الفصل الأول</a>
+            <a href="{% url 'export_excel' 2 %}" class="btn" style="background:#17a2b8" onclick="this.innerHTML='⏳...'; this.style.pointerEvents='none'">📥 إكسل الفصل الثاني</a>
+            <a href="{% url 'export_excel' 3 %}" class="btn" style="background:#6f42c1" onclick="this.innerHTML='⏳...'; this.style.pointerEvents='none'">📥 إكسل الفصل الثالث</a>
+        </div>
+
+        <div class="action-card">
+            <h4>👨‍🏫 إدارة المدرسين</h4>
+            <a href="{% url 'manage_teachers' %}" class="btn">إدارة المدرسين</a>
+        </div>
+
+        <div class="action-card">
+            <h4>🏫 إدارة الصفوف</h4>
+            <a href="{% url 'manage_classes' %}" class="btn" style="background: linear-gradient(135deg,#28a745,#20c997)">إدارة الصفوف</a>
+        </div>
+
+        <div class="action-card">
+            <h4>🔢 إدارة الضوارب</h4>
+            <a href="{% url 'manage_coefficients' %}" class="btn" style="background: linear-gradient(135deg,#6f42c1,#5a32a3)">إدارة الضوارب</a>
+        </div>
+
+        <div class="action-card">
+            <h4>📄 إنشاء كشوف الدرجات (Word)</h4>
+            <a href="{% url 'generate_reports' %}" class="btn" style="background: linear-gradient(135deg,#007bff,#0056b3)">إنشاء الكشوف</a>
+        </div>
+
+        <div class="action-card">
+            <h4>📝 إدخال الدرجات (مدير)</h4>
+            <a href="{% url 'admin_grade_entry' %}" class="btn" style="background: linear-gradient(135deg,#fd7e14,#e06a0d)">إدخال الدرجات</a>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:20px; margin-top:20px; flex-wrap:wrap;">
+        <div class="action-card" style="flex:1; min-width:150px; text-align:center;">
+            <h2 style="color:#667eea">{{ students_count }}</h2><p>طالب</p>
+        </div>
+        <div class="action-card" style="flex:1; min-width:150px; text-align:center;">
+            <h2 style="color:#28a745">{{ teachers_count }}</h2><p>مدرس</p>
+        </div>
+        <div class="action-card" style="flex:1; min-width:150px; text-align:center;">
+            <h2 style="color:#17a2b8">{{ grades_count }}</h2><p>درجة مدخلة</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

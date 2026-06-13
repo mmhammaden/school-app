@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+{% block title %}إدخال الدرجات{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        <h2>📝 إدخال الدرجات</h2>
+
+        <div style="background:#f8f9fa; padding:20px; border-radius:10px; margin-bottom:20px; border-right:5px solid #667eea;">
+            <p><strong>المادة:</strong> {{ subject_info.ar }} / {{ subject_info.fr }}</p>
+            <p><strong>التقييم:</strong> {{ assessment_label }}</p>
+            <p><strong>الصف:</strong> {{ school_class }}</p>
+            <a href="{% url 'grade_entry' %}" class="btn" style="background:#17a2b8; display:inline-block; margin-top:10px;">⬅️ اختيار قسم آخر</a>
+        </div>
+
+        <!-- Progress bar -->
+        <div style="background:#fff; border:1px solid #dee2e6; border-radius:10px; padding:15px; margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong>📊 تقدم الإدخال</strong>
+                <span style="font-size:1.1rem; font-weight:bold; color:{% if graded_count == total_count %}#28a745{% else %}#667eea{% endif %};">
+                    {{ graded_count }} / {{ total_count }}
+                </span>
+            </div>
+            {% if total_count %}
+            <div style="background:#e9ecef; border-radius:20px; height:12px; overflow:hidden;">
+                <div style="background:{% if graded_count == total_count %}#28a745{% else %}#667eea{% endif %}; width:{% widthratio graded_count total_count 100 %}%; height:100%; border-radius:20px; transition:width 0.3s;"></div>
+            </div>
+            {% endif %}
+            {% if graded_count < total_count %}
+            <p style="color:#dc3545; margin-top:8px; margin-bottom:0; font-size:0.9rem;">
+                ⚠️ {{ total_count|add:graded_count|add:"-"|add:graded_count }} طالب لم يُدخل درجتهم بعد
+            </p>
+            {% else %}
+            <p style="color:#28a745; margin-top:8px; margin-bottom:0; font-size:0.9rem;">✅ تم إدخال جميع الدرجات</p>
+            {% endif %}
+        </div>
+
+        {% for message in messages %}
+            <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="table-responsive">
+                <table class="grade-table">
+                    <thead>
+                        <tr><th>رقم الطالب</th><th>الاسم الكامل</th><th>الدرجة (0-20)</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr style="{% if student.id not in existing %}background:#fff8e1;{% endif %}">
+                            <td style="font-weight:bold; color:#667eea;">{{ student.student_number }}</td>
+                            <td>
+                                {{ student.full_name }}
+                                {% if student.id not in existing %}
+                                    <span style="color:#fd7e14; font-size:0.8rem; margin-right:5px;">● لم تُدخل بعد</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <input type="number" name="note_{{ student.id }}"
+                                       step="0.01" min="0" max="20"
+                                       value="{% if student.id in existing %}{{ existing|dict_get:student.id|attr:'note' }}{% endif %}"
+                                       placeholder="0-20"
+                                       style="width:100px; text-align:center; font-size:1.2rem; padding:8px;">
+                                {% if student.id in existing and existing|dict_get:student.id|attr:'modified_by_admin' %}
+                                    <small style="color:#dc3545; display:block;">(تعديل مدير)</small>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div style="display:flex; gap:15px; justify-content:center; margin-top:25px; flex-wrap:wrap;">
+                <button type="submit" class="btn">💾 حفظ جميع الدرجات</button>
+                <a href="{% url 'grade_entry' %}" class="btn" style="background:#6c757d;">اختيار قسم آخر</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+    const inputs = this.querySelectorAll('input[type="number"]');
+    let valid = true;
+    inputs.forEach(input => {
+        if (input.value !== '') {
+            const v = parseFloat(input.value);
+            if (isNaN(v) || v < 0 || v > 20) {
+                valid = false;
+                input.style.borderColor = 'red';
+            } else {
+                input.style.borderColor = '';
+            }
+        }
+    });
+    if (!valid) { e.preventDefault(); alert('يرجى التحقق من الدرجات (0-20).'); }
+});
+</script>
+{% endblock %}

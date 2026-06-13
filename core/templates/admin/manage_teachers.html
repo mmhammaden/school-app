@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+{% block title %}إدارة المدرسين{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>👨🏫 إدارة المدرسين</h1>
+        <p><a href="{% url 'admin_dashboard' %}">← العودة</a> | <a href="{% url 'logout' %}">🚪 خروج</a></p>
+    </div>
+
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+
+    <div class="form-container">
+        <button onclick="document.getElementById('addModal').style.display='flex'" class="btn" style="background:linear-gradient(135deg,#28a745,#20c997); margin-bottom:20px;">➕ إضافة مدرس</button>
+
+        {% for teacher in teachers %}
+        <div style="background:white; padding:20px; border-radius:10px; margin-bottom:15px; box-shadow:0 2px 10px rgba(0,0,0,0.1);">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <h4>{{ teacher.name }}</h4>
+                    <p><strong>الهاتف:</strong> {{ teacher.phone }}</p>
+                    <p><strong>المواد:</strong>
+                        {% for a in teacher.assignments.all %}
+                            <span style="display:inline-block; background:#e9ecef; padding:3px 8px; border-radius:4px; margin:2px; font-size:12px;">
+                                {{ a.subject }} ({{ a.school_class }})
+                                <form method="POST" style="display:inline;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="delete_subject">
+                                    <input type="hidden" name="teacher_id" value="{{ teacher.id }}">
+                                    <input type="hidden" name="subject" value="{{ a.subject }}">
+                                    <input type="hidden" name="school_class" value="{{ a.school_class }}">
+                                    <button type="submit" style="background:none; border:none; color:red; cursor:pointer;" onclick="return confirm('حذف؟')">×</button>
+                                </form>
+                            </span>
+                        {% endfor %}
+                    </p>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button onclick="openEdit({{ teacher.id }}, '{{ teacher.name }}', '{{ teacher.phone }}')" class="btn" style="padding:8px 15px;">✏️ تعديل</button>
+                    <button onclick="openAssign({{ teacher.id }}, '{{ teacher.name }}')" class="btn" style="padding:8px 15px;">📚 مواد</button>
+                    <form method="POST" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="reset_password">
+                        <input type="hidden" name="teacher_id" value="{{ teacher.id }}">
+                        <button type="submit" class="btn" style="background:#ffc107; padding:8px 15px;" onclick="return confirm('إعادة تعيين كلمة المرور؟')">🔑 إعادة تعيين</button>
+                    </form>
+                    <form method="POST" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_teacher">
+                        <input type="hidden" name="teacher_id" value="{{ teacher.id }}">
+                        <button type="submit" class="btn" style="background:#dc3545; padding:8px 15px;" onclick="return confirm('حذف المدرس؟')">🗑️ حذف</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <p style="text-align:center; color:#666; padding:40px;">لا يوجد مدرسون.</p>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Add Modal -->
+<div id="addModal" class="modal" style="display:none;">
+    <div class="modal-content" style="padding:30px; max-width:500px; width:90%;">
+        <h3>إضافة مدرس</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_teacher">
+            <div class="form-group"><label>الاسم:</label><input type="text" name="name" required></div>
+            <div class="form-group"><label>الهاتف:</label><input type="tel" name="phone" required></div>
+            <div class="form-group"><label>كلمة المرور:</label><input type="password" name="password" required></div>
+            <button type="submit" class="btn">إضافة</button>
+            <button type="button" onclick="document.getElementById('addModal').style.display='none'" class="btn" style="background:#6c757d; margin-right:10px;">إلغاء</button>
+        </form>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal" style="display:none;">
+    <div class="modal-content" style="padding:30px; max-width:500px; width:90%;">
+        <h3>تعديل مدرس</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="update_teacher">
+            <input type="hidden" id="edit_id" name="teacher_id">
+            <div class="form-group"><label>الاسم:</label><input type="text" id="edit_name" name="name" required></div>
+            <div class="form-group"><label>الهاتف:</label><input type="tel" id="edit_phone" name="phone" required></div>
+            <button type="submit" class="btn">حفظ</button>
+            <button type="button" onclick="document.getElementById('editModal').style.display='none'" class="btn" style="background:#6c757d; margin-right:10px;">إلغاء</button>
+        </form>
+    </div>
+</div>
+
+<!-- Assign Modal -->
+<div id="assignModal" class="modal" style="display:none;">
+    <div class="modal-content" style="padding:30px; max-width:700px; width:90%; max-height:80vh; overflow-y:auto;">
+        <h3>📚 تخصيص المواد - <span id="assignName"></span></h3>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="assign_subjects">
+            <input type="hidden" id="assign_id" name="teacher_id">
+            {% for subject_key, subject_info in all_subjects.items %}
+                {% if subject_key in subject_classes %}
+                <div style="margin-bottom:15px; border:1px solid #e9ecef; border-radius:8px; overflow:hidden;">
+                    <div style="background:#f8f9fa; padding:10px 15px; font-weight:bold;">{{ subject_info.fr }} / {{ subject_info.ar }}</div>
+                    <div style="padding:10px 15px; display:flex; flex-wrap:wrap; gap:8px;">
+                        {% for cls in subject_classes|dict_get:subject_key %}
+                            <label style="display:flex; align-items:center; gap:5px; padding:5px 10px; border:1px solid #ddd; border-radius:6px; cursor:pointer;">
+                                <input type="checkbox" class="assign-check" name="assignments" value="{{ subject_key }}|{{ cls }}" data-subject="{{ subject_key }}" data-class="{{ cls }}">
+                                {{ cls }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+            <div style="text-align:center; margin-top:20px;">
+                <button type="submit" class="btn" style="background:linear-gradient(135deg,#28a745,#20c997)">💾 حفظ</button>
+                <button type="button" onclick="document.getElementById('assignModal').style.display='none'" class="btn" style="background:#6c757d; margin-right:10px;">إلغاء</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+const teacherAssignments = {{ teacher_assignments_json|safe }};
+
+function openEdit(id, name, phone) {
+    document.getElementById('edit_id').value = id;
+    document.getElementById('edit_name').value = name;
+    document.getElementById('edit_phone').value = phone;
+    document.getElementById('editModal').style.display = 'flex';
+}
+
+function openAssign(id, name) {
+    document.getElementById('assign_id').value = id;
+    document.getElementById('assignName').textContent = name;
+    // Reset checkboxes
+    document.querySelectorAll('.assign-check').forEach(cb => cb.checked = false);
+    // Check current assignments
+    const assignments = teacherAssignments[id] || [];
+    assignments.forEach(a => {
+        const cb = document.querySelector(`.assign-check[value="${a.subject}|${a.class}"]`);
+        if (cb) cb.checked = true;
+    });
+    document.getElementById('assignModal').style.display = 'flex';
+}
+
+window.onclick = e => {
+    ['addModal','editModal','assignModal'].forEach(id => {
+        if (e.target === document.getElementById(id))
+            document.getElementById(id).style.display = 'none';
+    });
+};
+</script>
+{% endblock %}

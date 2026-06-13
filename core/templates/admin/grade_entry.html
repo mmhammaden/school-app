@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}إدخال الدرجات - مدير{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>📝 إدخال الدرجات (مدير)</h1>
+        <p><a href="{% url 'admin_dashboard' %}">← العودة</a></p>
+    </div>
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+    <div class="form-container">
+        <form method="GET" style="margin-bottom:20px;">
+            <div class="form-group">
+                <label>اختر الصف:</label>
+                <select name="class" onchange="this.form.submit()">
+                    <option value="">-- اختر صفاً --</option>
+                    {% for cls in classes %}
+                        <option value="{{ cls.class_name }}" {% if cls.class_name == selected_class %}selected{% endif %}>{{ cls.class_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+
+        {% if students %}
+        <form method="POST">
+            {% csrf_token %}
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+                <div class="form-group" style="flex:1; min-width:150px;">
+                    <label>المادة:</label>
+                    <select name="subject" required>
+                        {% for key, info in all_subjects.items %}
+                            <option value="{{ key }}">{{ info.ar }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group" style="flex:1; min-width:150px;">
+                    <label>نوع التقييم:</label>
+                    <select name="assessment_type" required>
+                        <option value="comp1">الامتحان الأول</option>
+                        <option value="comp2">الامتحان الثاني</option>
+                        <option value="comp3">الامتحان الثالث</option>
+                        <option value="int1">الاختبار الأول</option>
+                        <option value="int2">الاختبار الثاني</option>
+                        <option value="int3">الاختبار الثالث</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>الطالب:</label>
+                <select name="student_id" required>
+                    {% for s in students %}
+                        <option value="{{ s.id }}">{{ s.student_number }}. {{ s.full_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>الدرجة (0-20):</label>
+                <input type="number" name="note" step="0.01" min="0" max="20" required style="width:100px;">
+            </div>
+            <button type="submit" class="btn">💾 حفظ الدرجة</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

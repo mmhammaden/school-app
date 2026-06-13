@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}إدارة الصفوف{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>🏫 إدارة الصفوف</h1>
+        <p><a href="{% url 'admin_dashboard' %}">← العودة</a></p>
+    </div>
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+    <div class="form-container">
+        <h3>إضافة صف جديد</h3>
+        <form method="POST" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:30px;">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_class">
+            <input type="text" name="class_name" placeholder="اسم الصف (مثال: 1AS)" required style="flex:1; min-width:120px;">
+            <input type="text" name="level" placeholder="المستوى (AS, SN...)" required style="flex:1; min-width:120px;">
+            <input type="text" name="class_number" placeholder="الرقم/الحرف (1, A...)" required style="flex:1; min-width:120px;">
+            <button type="submit" class="btn">➕ إضافة</button>
+        </form>
+
+        <h3>قائمة الصفوف</h3>
+        <table class="grade-table">
+            <thead><tr><th>الصف</th><th>المستوى</th><th>الرقم</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+            <tbody>
+                {% for cls in classes %}
+                <tr>
+                    <td><strong>{{ cls.class_name }}</strong></td>
+                    <td>{{ cls.level }}</td>
+                    <td>{{ cls.class_number }}</td>
+                    <td>{% if cls.active %}<span style="color:green">✅ نشط</span>{% else %}<span style="color:red">❌ غير نشط</span>{% endif %}</td>
+                    <td style="display:flex; gap:5px;">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="toggle_class">
+                            <input type="hidden" name="class_id" value="{{ cls.id }}">
+                            <button type="submit" class="btn" style="background:#ffc107; padding:6px 12px;">{% if cls.active %}إيقاف{% else %}تفعيل{% endif %}</button>
+                        </form>
+                        <form method="POST" onsubmit="return confirm('حذف الصف؟')">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="delete_class">
+                            <input type="hidden" name="class_id" value="{{ cls.id }}">
+                            <button type="submit" class="btn" style="background:#dc3545; padding:6px 12px;">🗑️</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                    <tr><td colspan="5" style="text-align:center">لا توجد صفوف</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

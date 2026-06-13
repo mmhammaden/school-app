@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+{% block title %}اختيار المادة{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>📚 اختيار المادة</h1>
+        <p>مرحباً {{ teacher.name }} | <a href="{% url 'teacher_dashboard' %}">← العودة</a></p>
+    </div>
+    <div class="form-container">
+        {% for subject_key, classes in options.items %}
+        <div style="margin-bottom:20px; border:1px solid #e9ecef; border-radius:10px; overflow:hidden;">
+            <div style="background:linear-gradient(135deg,#667eea,#764ba2); color:white; padding:15px 20px; font-weight:bold; font-size:1.1em;">
+                {{ all_subjects|dict_get:subject_key|dict_get:"fr" }} / {{ all_subjects|dict_get:subject_key|dict_get:"ar" }}
+            </div>
+            <div style="padding:15px; display:flex; flex-wrap:wrap; gap:10px;">
+                {% for cls in classes %}
+                <div style="border:2px solid #e1e5e9; border-radius:10px; padding:15px; min-width:150px; text-align:center;">
+                    <h4 style="color:#667eea; margin-bottom:10px;">{{ cls }}</h4>
+                    <div style="display:flex; flex-wrap:wrap; gap:5px; justify-content:center;">
+                        {% for key, label in assessment_labels.items %}
+                        <a href="{% url 'grade_entry' %}?subject={{ subject_key }}&class={{ cls }}&assessment={{ key }}"
+                           style="padding:6px 12px; border:2px solid #667eea; border-radius:6px; color:#667eea; text-decoration:none; font-size:0.85em; transition:all 0.2s;"
+                           onmouseover="this.style.background='#667eea'; this.style.color='white';"
+                           onmouseout="this.style.background=''; this.style.color='#667eea';">
+                            {{ label }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+            <p style="text-align:center; color:#666; padding:40px;">لا توجد مواد مخصصة لك. تواصل مع المدير.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

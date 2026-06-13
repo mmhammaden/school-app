@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}عرض الطلاب{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>👥 قائمة الطلاب</h1>
+        <p><a href="{% url 'admin_dashboard' %}">← العودة</a></p>
+    </div>
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+
+    <div class="form-container">
+        <form method="GET" id="filterForm">
+            <div style="display:flex; gap:15px; flex-wrap:wrap; align-items:flex-end;">
+                <div class="form-group" style="flex:1; min-width:200px;">
+                    <label>تصفية حسب الصف:</label>
+                    <select name="class" onchange="document.getElementById('filterForm').submit()">
+                        <option value="">-- جميع الصفوف --</option>
+                        {% for cls in classes %}
+                            <option value="{{ cls.class_name }}" {% if cls.class_name == selected_class %}selected{% endif %}>{{ cls.class_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group" style="flex:1; min-width:200px;">
+                    <label>بحث بالاسم:</label>
+                    <input type="text" name="q" value="{{ search_query }}" placeholder="ابحث عن طالب..." onchange="document.getElementById('filterForm').submit()">
+                </div>
+            </div>
+        </form>
+
+        <table class="grade-table">
+            <thead>
+                <tr>
+                    <th>#</th><th>الاسم الكامل</th><th>الصف</th><th>رقم الريم</th><th>تعديل</th><th>حذف</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.student_number }}</td>
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.school_class }}</td>
+                    <td>{{ student.rim_number|default:"-" }}</td>
+                    <td>
+                        <a href="{% url 'edit_student' student.id %}" class="btn" style="background:#ffc107; color:#000; padding:6px 12px; text-decoration:none;">✏️</a>
+                    </td>
+                    <td>
+                        <button type="button" class="btn" style="background:#dc3545; padding:6px 12px; border:none; cursor:pointer;" onclick="openDeleteModal({{ student.id }}, '{{ student.full_name|escapejs }}')">🗑️</button>
+                    </td>
+                </tr>
+                {% empty %}
+                    <tr><td colspan="6" style="text-align:center">لا يوجد طلاب</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if total_pages > 1 %}
+        <div style="display:flex; justify-content:center; gap:10px; margin-top:20px; flex-wrap:wrap;">
+            {% if page > 1 %}
+                <a href="?class={{ selected_class }}&q={{ search_query|urlencode }}&page={{ page|add:-1 }}" class="btn" style="padding:8px 20px;">⬅️ السابق</a>
+            {% endif %}
+            <span style="align-self:center; font-weight:600;">الصفحة {{ page }} من {{ total_pages }}</span>
+            {% if page < total_pages %}
+                <a href="?class={{ selected_class }}&q={{ search_query|urlencode }}&page={{ page|add:1 }}" class="btn" style="padding:8px 20px;">التالي ➡️</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div style="text-align:center; margin-top:10px; color:#666;">
+            إجمالي {{ total_count }} طالب
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" class="modal" style="display:none;">
+    <div class="modal-content" style="padding:30px; max-width:450px; width:90%; text-align:center;">
+        <h3>🗑️ تأكيد الحذف</h3>
+        <p style="margin:20px 0; font-size:1.1rem;">هل أنت متأكد من حذف الطالب<br><strong id="deleteStudentName"></strong>؟</p>
+        <form method="POST" id="deleteForm">
+            {% csrf_token %}
+            <button type="submit" class="btn" style="background:#dc3545;">🗑️ حذف</button>
+            <button type="button" onclick="document.getElementById('deleteModal').style.display='none'" class="btn" style="background:#6c757d; margin-right:10px;">إلغاء</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openDeleteModal(studentId, studentName) {
+    document.getElementById('deleteStudentName').textContent = studentName;
+    document.getElementById('deleteForm').action = "{% url 'delete_student' 0 %}".replace('0', studentId);
+    document.getElementById('deleteModal').style.display = 'flex';
+}
+
+window.onclick = function(e) {
+    const modal = document.getElementById('deleteModal');
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+};
+</script>
+{% endblock %}

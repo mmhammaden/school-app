@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load custom_filters %}
+{% block title %}إدارة الضوارب{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="admin-header">
+        <h1>🔢 إدارة الضوارب</h1>
+        <p><a href="{% url 'admin_dashboard' %}">← العودة</a></p>
+    </div>
+    {% for message in messages %}
+        <div class="alert {% if 'تم' in message.message %}success{% else %}error{% endif %}">{{ message }}</div>
+    {% endfor %}
+    <div class="form-container">
+        <form method="GET" style="margin-bottom:20px;">
+            <div class="form-group">
+                <label>اختر الصف:</label>
+                <select name="class" onchange="this.form.submit()">
+                    <option value="">-- اختر صفاً --</option>
+                    {% for cls in classes %}
+                        <option value="{{ cls.class_name }}" {% if cls.class_name == selected_class %}selected{% endif %}>{{ cls.class_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+
+        {% if selected_class %}
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="class_name" value="{{ selected_class }}">
+            <h3>ضوارب الصف: {{ selected_class }}</h3>
+            <table class="grade-table">
+                <thead><tr><th>المادة</th><th>الضارب</th></tr></thead>
+                <tbody>
+                    {% for subject_key, subject_info in all_subjects.items %}
+                    {% if subject_key in default_subjects %}
+                    <tr>
+                        <td>{{ subject_info.ar }} / {{ subject_info.fr }}</td>
+                        <td>
+                            <input type="number" name="coef_{{ subject_key }}"
+                                   value="{{ current_coefs|dict_get:subject_key|default:1 }}"
+                                   min="1" max="10" style="width:70px; text-align:center;">
+                        </td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+            <button type="submit" class="btn" style="margin-top:15px;">💾 حفظ الضوارب</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
